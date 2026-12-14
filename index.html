@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title/reei8_8</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    .dark {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.2s; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%; border-bottom: 1px solid var(--border); background: var(--card);
+    }
+    .btn {
+      padding: 0.55rem 1rem; border: none; border-radius: 8px;
+      background: var(--accent); color: #fff; cursor: pointer; font-weight: 600;
+    }
+    .hero { max-width: 760px; margin: 4rem auto; padding: 0 1.25rem; text-align: center; }
+    .hero h1 { font-size: 2.1rem; margin-bottom: 0.75rem; }
+    .hero p { color: var(--muted); margin-bottom: 1.5rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; max-width: 960px; margin: 2rem auto 4rem; padding: 0 1.25rem;
+    }
+    .box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+    }
+    .box h3 { margin-bottom: 0.4rem; font-size: 1.1rem; }
+    .box p { color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>new web:)</strong>
+    <button class="btn" id="themeBtn">تبديل المظهر</button>
+  </header>
+
+  <section class="hero">
+    <h1>new projet</h1>
+    <p>u can do any thing u went in this web</p>
+    <button class="btn" onclick="alert('تم تفعيل الزر بنجاح!')">start now</button>
+  </section>
+
+  <section class="grid">
+    <div class="box">
+      <h3>سرعة عالية</h3>
+      <p>بدون تبعيات خارجية ثقيلة، مثالي للنماذج الأولية والصفحات التعريفية.</p>
+    </div>
+    <div class="box">
+      <h3>متجاوب</h3>
+      <p>يتكيف تلقائياً مع شاشات الحواسيب والهواتف الذكية.</p>
+    </div>
+    <div class="box">
+      <h3>esay to edite</h3>
+      </p>الون الصفحةم <code>&lt;style&gt;</code> to change u site.</p>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById("themeBtn");
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+    btn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة المهام</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; padding: 2rem; }
+    .app { max-width: 480px; margin: auto; background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .row { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    input { flex: 1; padding: 0.6rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { padding: 0.6rem 1rem; border: none; border-radius: 8px; background: #16a34a; color: #fff; cursor: pointer; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.75rem; background: #f8fafc; border-radius: 8px; }
+    .done span { text-decoration: line-through; color: #64748b; }
+    .del { background: #dc2626; padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>مهامي اليومية</h2>
+    <div class="row">
+      <input type="text" id="taskInput" placeholder="اكتب مهمة جديدة..." />
+      <button id="addBtn">إضافة</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+   
+    
+   
+   
+
+    function saveAndRender() {
+      localStorage.setItem("tasks_v1", JSON.stringify(tasks));
+      list.innerHTML = "";
+      tasks.forEach((t, idx) => {
+        const li = document.createElement("li");
+        if (t.done) li.classList.add("done");
+        li.innerHTML = `
+          <span style="cursor:pointer" onclick="toggleTask(${idx})">${t.text}</span>
+          <button class="del" onclick="deleteTask(${idx})">حذف</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.push({ text, done: false });
+      input.value = "";
+      saveAndRender();
+    }
+
+    window.toggleTask = (idx) => {
+      tasks[idx].done = !tasks[idx].done;
+      saveAndRender();
+    };
+
+    window.deleteTask = (idx) => {
+      tasks.splice(idx, 1);
+      saveAndRender();
+    };
+
+    addBtn.addEventListener("click", addTask);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
+    saveAndRender();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة المهام</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; padding: 2rem; }
+    .app { max-width: 480px; margin: auto; background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .row { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    input { flex: 1; padding: 0.6rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { padding: 0.6rem 1rem; border: none; border-radius: 8px; background: #16a34a; color: #fff; cursor: pointer; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.75rem; background: #f8fafc; border-radius: 8px; }
+    .done span { text-decoration: line-through; color: #64748b; }
+    .del { background: #dc2626; padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>مهامي اليومية</h2>
+    <div class="row">
+      <input type="text" id="taskInput" placeholder="اكتب مهمة جديدة..." />
+      <button id="addBtn">إضافة</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("taskList");
+    let tasks = JSON.parse(localStorage.getItem("tasks_v1") || "[]");
+
+    function saveAndRender() {
+      localStorage.setItem("tasks_v1", JSON.stringify(tasks));
+      list.innerHTML = "";
+      tasks.forEach((t, idx) => {
+        const li = document.createElement("li");
+        if (t.done) li.classList.add("done");
+        li.innerHTML = `
+          <span style="cursor:pointer" onclick="toggleTask(${idx})">${t.text}</span>
+          <button class="del" onclick="deleteTask(${idx})">حذف</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.push({ text, done: false });
+      input.value = "";
+      saveAndRender();
+    }
+
+    window.toggleTask = (idx) => {
+      tasks[idx].done = !tasks[idx].done;
+      saveAndRender();
+    };
+
+    window.deleteTask = (idx) => {
+      tasks.splice(idx, 1);
+      saveAndRender();
+    };
+
+    addBtn.addEventListener("click", addTask);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
+    saveAndRender();
+  </script>
+</body>
+</html>
